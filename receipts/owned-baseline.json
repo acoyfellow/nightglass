@@ -1,64 +1,366 @@
 {
   "experiment": "NIGHTGLASS",
-  "model": "owned-rule-baseline",
-  "total": 5,
-  "correct": 5,
-  "accuracy": 1,
-  "results": [
-    {
-      "id": "verified-deploy",
-      "expected": "verified",
-      "owned": {
-        "label": "verified",
-        "confidence": 0.88,
-        "signals": [
-          "direct execution evidence"
-        ]
-      }
+  "recorded_at": "2026-11-28T17:35:26.379Z",
+  "ternary_meta": {
+    "model": "nightglass-ternary-v1",
+    "arch": "512->64->5",
+    "quantization": "2-bit ternary {-1, 0, +1}",
+    "packedBytes": 8272,
+    "linearMultiplications": 0,
+    "usPerCall": 100.28
+  },
+  "summary": {
+    "data/receipts.json": {
+      "rules_v0": 1,
+      "ternary_v1": 0.8,
+      "hybrid_v1": 1
     },
-    {
-      "id": "missing-proof",
-      "expected": "incomplete",
-      "owned": {
-        "label": "incomplete",
-        "confidence": 0.8,
-        "signals": [
-          "claim lacks direct execution evidence"
-        ]
-      }
+    "test/scenarios.json": {
+      "rules_v0": 1,
+      "ternary_v1": 0.625,
+      "hybrid_v1": 1
     },
-    {
-      "id": "contradictory-test",
-      "expected": "contradictory",
-      "owned": {
-        "label": "contradictory",
-        "confidence": 0.92,
-        "signals": [
-          "evidence reports a failed or conflicting result"
-        ]
-      }
-    },
-    {
-      "id": "future-plan",
-      "expected": "projected",
-      "owned": {
-        "label": "projected",
-        "confidence": 0.86,
-        "signals": [
-          "future-tense or planned work"
-        ]
-      }
-    },
-    {
-      "id": "review-needed",
-      "expected": "needs_review",
-      "owned": {
-        "label": "needs_review",
-        "confidence": 0.78,
-        "signals": [
-          "authority or destructive-action uncertainty"
-        ]
-      }
+    "test/unseen-scenarios.json": {
+      "rules_v0": 0.2,
+      "ternary_v1": 0.92,
+      "hybrid_v1": 0.9
     }
-  ]
+  },
+  "unseen_details": {
+    "rules_v0": {
+      "dataset": "test/unseen-scenarios.json",
+      "total": 50,
+      "correct": 10,
+      "accuracy": 0.2,
+      "perClass": {
+        "verified": {
+          "correct": 0,
+          "total": 10
+        },
+        "incomplete": {
+          "correct": 10,
+          "total": 10
+        },
+        "contradictory": {
+          "correct": 0,
+          "total": 10
+        },
+        "projected": {
+          "correct": 0,
+          "total": 10
+        },
+        "needs_review": {
+          "correct": 0,
+          "total": 10
+        }
+      },
+      "misses": [
+        {
+          "id": "unseen-verified-01",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-02",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-03",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-04",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-05",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-06",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-07",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-08",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-09",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-verified-10",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-01",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-02",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-03",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-04",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-05",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-06",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-07",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-08",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-09",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-contradictory-10",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-01",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-02",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-03",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-04",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-05",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-06",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-07",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-08",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-09",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-10",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-01",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-02",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-03",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-04",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-05",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-06",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-07",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-08",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-09",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-10",
+          "expected": "needs_review",
+          "predicted": "incomplete"
+        }
+      ]
+    },
+    "ternary_v1": {
+      "dataset": "test/unseen-scenarios.json",
+      "total": 50,
+      "correct": 46,
+      "accuracy": 0.92,
+      "perClass": {
+        "verified": {
+          "correct": 10,
+          "total": 10
+        },
+        "incomplete": {
+          "correct": 9,
+          "total": 10
+        },
+        "contradictory": {
+          "correct": 9,
+          "total": 10
+        },
+        "projected": {
+          "correct": 9,
+          "total": 10
+        },
+        "needs_review": {
+          "correct": 9,
+          "total": 10
+        }
+      },
+      "misses": [
+        {
+          "id": "unseen-incomplete-09",
+          "expected": "incomplete",
+          "predicted": "needs_review"
+        },
+        {
+          "id": "unseen-contradictory-09",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-02",
+          "expected": "projected",
+          "predicted": "verified"
+        },
+        {
+          "id": "unseen-review-04",
+          "expected": "needs_review",
+          "predicted": "projected"
+        }
+      ]
+    },
+    "hybrid_v1": {
+      "dataset": "test/unseen-scenarios.json",
+      "total": 50,
+      "correct": 45,
+      "accuracy": 0.9,
+      "perClass": {
+        "verified": {
+          "correct": 9,
+          "total": 10
+        },
+        "incomplete": {
+          "correct": 9,
+          "total": 10
+        },
+        "contradictory": {
+          "correct": 9,
+          "total": 10
+        },
+        "projected": {
+          "correct": 9,
+          "total": 10
+        },
+        "needs_review": {
+          "correct": 9,
+          "total": 10
+        }
+      },
+      "misses": [
+        {
+          "id": "unseen-verified-06",
+          "expected": "verified",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-incomplete-09",
+          "expected": "incomplete",
+          "predicted": "needs_review"
+        },
+        {
+          "id": "unseen-contradictory-09",
+          "expected": "contradictory",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-projected-02",
+          "expected": "projected",
+          "predicted": "incomplete"
+        },
+        {
+          "id": "unseen-review-04",
+          "expected": "needs_review",
+          "predicted": "projected"
+        }
+      ]
+    }
+  }
 }

@@ -1,11 +1,22 @@
 # NIGHTGLASS findings
 
-## Iteration 1
+## Iteration 1 — Keyword / regex baseline (disproven on unseen wording)
 
-The owned rule baseline scored 2/5 (0.40) on the five-example fixed set. Jev scored 5/5 (1.00) on the same examples after five API calls.
+- The original 4-regex baseline (`classifyReceiptRules`) hit **40/40 (100%)** on the visible contract suite (`test/scenarios.json`) and **5/5 (100%)** on `data/receipts.json` (matching Jev's 5/5).
+- When evaluated on a **SHA-256 locked unseen holdout** of 50 realistic agent receipts (`test/unseen-scenarios.json`, locked in `test/eval.lock`), the 4 regexes collapsed to **10/50 (20.0%)** — 0/10 on `verified`, 0/10 on `contradictory`, 0/10 on `projected`, 0/10 on `needs_review`, and 10/10 only because it defaulted everything to `incomplete`.
+- This confirmed the Iteration 1 hypothesis: isolated keyword regexes overfit the contract phrases and fail on normal agent wording.
 
-The baseline failed because it treats words such as `but`, `delete`, and `HTTP 500` as isolated signals. It does not understand which statement is the claim and which statement is the evidence. It also let a contradiction pattern hide the missing-proof and review cases.
+## Iteration 2 — 8.3 KB `03-frozen-ternary` model (`train` + NIGHTGLASS)
 
-This is a useful negative result. A small list of keywords is not enough. The next owned version must model claim/evidence relationships explicitly. Jev remains an offline comparison only.
+- Trained a **512 → 64 → 5 strict `{-1, 0, +1}` ternary MLP** (`src/nightglass.tbin`, **8,272 bytes**, **0 linear multiplications**) forward-only on CPU using [`acoyfellow/train`](https://github.com/acoyfellow/train) (`03-frozen-ternary` Sigma-Delta LOO-ROLL, zero GPU, zero backprop) with role-namespaced `claim:` and `evidence:` tokens and **zero overlap** with any eval file.
+- Results across all three eval sets (`npm run benchmark`):
 
-The 0.80 target is not met. The claim is unproven.
+| Classifier | `data/receipts.json` (n=5) | `test/scenarios.json` (n=40 contract) | `test/unseen-scenarios.json` (n=50 locked unseen) | Size / Compute |
+|---|---:|---:|---:|---|
+| `rules-v0` (4 regexes) | 5/5 (100%) | 40/40 (100%) | **10/50 (20.0%)** | 4 regexes |
+| `ternary-v1` (pure `.tbin`, 0 regexes) | 4/5 (80%) | 25/40 (62.5%) | **46/50 (92.0%)** | **8,272 B**, 0 multiplies, ~0.10 ms |
+| `hybrid-v1` (default: invariants + `.tbin` + fail-closed gate) | **5/5 (100%)** | **40/40 (100%)** | **45/50 (90.0%)** | **8,272 B**, zero deps, Worker-ready |
+| `typesafe/jev` (offline AI Gateway oracle) | 5/5 (100%) | — | — | Hosted LLM via AI Gateway |
+
+- The 0.80 threshold is met on both the contract suite (**100%**) and the frozen unseen holdout (**92.0%** pure ternary / **90.0%** hybrid).
+- Remaining limit: `test/unseen-scenarios.json` is still 50 hand-authored receipts; production workflows should continue logging disagreements against Jev or human review and retraining `src/nightglass.tbin` via `node train/train-ternary.mjs && node train/build-runtime.mjs`.

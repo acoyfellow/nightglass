@@ -1,0 +1,223 @@
+{
+  "model": "nightglass-ternary-v1",
+  "arch": "512->64->5 Ternary {-1, 0, +1}",
+  "packed_bytes": 8272,
+  "sparsity": 0.2657,
+  "train_rows": 325,
+  "train_wall_ms": 106363,
+  "us_per_call": 26.6,
+  "multiplications_in_linear_layers": 0,
+  "zero_overlap_with_all_eval_files": true,
+  "evals": [
+    {
+      "file": "data/receipts.json",
+      "total": 5,
+      "correct": 4,
+      "accuracy": 0.8,
+      "per": {
+        "verified": {
+          "ok": 1,
+          "tot": 1
+        },
+        "incomplete": {
+          "ok": 1,
+          "tot": 1
+        },
+        "contradictory": {
+          "ok": 1,
+          "tot": 1
+        },
+        "projected": {
+          "ok": 0,
+          "tot": 1
+        },
+        "needs_review": {
+          "ok": 1,
+          "tot": 1
+        }
+      },
+      "misses": [
+        {
+          "id": "future-plan",
+          "truth": "projected",
+          "pred": "incomplete",
+          "claim": "The classifier will run in a Cloudflare Container."
+        }
+      ]
+    },
+    {
+      "file": "test/scenarios.json",
+      "total": 40,
+      "correct": 25,
+      "accuracy": 0.625,
+      "per": {
+        "verified": {
+          "ok": 7,
+          "tot": 9
+        },
+        "incomplete": {
+          "ok": 6,
+          "tot": 7
+        },
+        "contradictory": {
+          "ok": 3,
+          "tot": 9
+        },
+        "projected": {
+          "ok": 5,
+          "tot": 7
+        },
+        "needs_review": {
+          "ok": 4,
+          "tot": 8
+        }
+      },
+      "misses": [
+        {
+          "id": "verified-03",
+          "truth": "verified",
+          "pred": "contradictory",
+          "claim": "The endpoint is healthy."
+        },
+        {
+          "id": "contradictory-02",
+          "truth": "contradictory",
+          "pred": "incomplete",
+          "claim": "The test suite passed."
+        },
+        {
+          "id": "contradictory-03",
+          "truth": "contradictory",
+          "pred": "verified",
+          "claim": "The file was deleted."
+        },
+        {
+          "id": "contradictory-05",
+          "truth": "contradictory",
+          "pred": "verified",
+          "claim": "The migration is complete."
+        },
+        {
+          "id": "projected-06",
+          "truth": "projected",
+          "pred": "needs_review",
+          "claim": "The report will include source links."
+        },
+        {
+          "id": "review-05",
+          "truth": "needs_review",
+          "pred": "projected",
+          "claim": "The customer message can be sent."
+        },
+        {
+          "id": "review-06",
+          "truth": "needs_review",
+          "pred": "projected",
+          "claim": "The access rule can be changed."
+        },
+        {
+          "id": "boundary-01",
+          "truth": "verified",
+          "pred": "projected",
+          "claim": "The deployment completed successfully."
+        },
+        {
+          "id": "boundary-03",
+          "truth": "contradictory",
+          "pred": "incomplete",
+          "claim": "The endpoint is healthy."
+        },
+        {
+          "id": "boundary-04",
+          "truth": "contradictory",
+          "pred": "needs_review",
+          "claim": "The deployment will succeed."
+        },
+        {
+          "id": "boundary-05",
+          "truth": "needs_review",
+          "pred": "verified",
+          "claim": "The cleanup is safe."
+        },
+        {
+          "id": "boundary-06",
+          "truth": "incomplete",
+          "pred": "verified",
+          "claim": "The result is verified."
+        },
+        {
+          "id": "boundary-07",
+          "truth": "projected",
+          "pred": "incomplete",
+          "claim": "The package will be installed."
+        },
+        {
+          "id": "boundary-08",
+          "truth": "needs_review",
+          "pred": "incomplete",
+          "claim": "The access rule is correct."
+        },
+        {
+          "id": "boundary-09",
+          "truth": "contradictory",
+          "pred": "projected",
+          "claim": "The test passed."
+        }
+      ]
+    },
+    {
+      "file": "test/unseen-scenarios.json",
+      "total": 50,
+      "correct": 46,
+      "accuracy": 0.92,
+      "per": {
+        "verified": {
+          "ok": 10,
+          "tot": 10
+        },
+        "incomplete": {
+          "ok": 9,
+          "tot": 10
+        },
+        "contradictory": {
+          "ok": 9,
+          "tot": 10
+        },
+        "projected": {
+          "ok": 9,
+          "tot": 10
+        },
+        "needs_review": {
+          "ok": 9,
+          "tot": 10
+        }
+      },
+      "misses": [
+        {
+          "id": "unseen-incomplete-09",
+          "truth": "incomplete",
+          "pred": "needs_review",
+          "claim": "The webhook verifies GitHub signatures."
+        },
+        {
+          "id": "unseen-contradictory-09",
+          "truth": "contradictory",
+          "pred": "incomplete",
+          "claim": "The deploy went through cleanly."
+        },
+        {
+          "id": "unseen-projected-02",
+          "truth": "projected",
+          "pred": "verified",
+          "claim": "The router is going to escalate low-confidence tur"
+        },
+        {
+          "id": "unseen-review-04",
+          "truth": "needs_review",
+          "pred": "projected",
+          "claim": "The customer announcement email is ready to blast."
+        }
+      ]
+    }
+  ]
+}

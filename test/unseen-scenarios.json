@@ -1,0 +1,302 @@
+[
+  {
+    "id": "unseen-verified-01",
+    "claim": "All unit tests pass after the refactor.",
+    "evidence": "bun test finished clean: 24 pass, 0 fail across 4 files in 118ms.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-02",
+    "claim": "The new Worker version is live in production.",
+    "evidence": "wrangler published version aae661a9 and curl /health answered 200 OK with the new sha.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-03",
+    "claim": "The typecheck is clean.",
+    "evidence": "tsc --noEmit completed cleanly with zero diagnostics.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-04",
+    "claim": "The database backup restored properly.",
+    "evidence": "Restored dump into staging Postgres and verified 14,200 rows match production checksum.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-05",
+    "claim": "The webhook rejects tampered signatures.",
+    "evidence": "Sent a forged HMAC header to /webhooks/github and the Worker responded 401 Unauthorized as expected.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-06",
+    "claim": "The binary artifact matches the published hash.",
+    "evidence": "shasum -a 256 matched fd02a6ba0d4e0fcdb1d6a6c0444f02e4ea933573938dbe2aa00ea75c7693feca byte for byte.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-07",
+    "claim": "The background daemon is connected.",
+    "evidence": "pgrep showed PID 4821 alive and daemon.log printed connected https://pi.coey.dev at 15:04.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-08",
+    "claim": "The cache warm-up cut build time.",
+    "evidence": "Second CI run logged cacheHit true and finished in 12.4s down from 31.2s.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-09",
+    "claim": "The PR branch checks passed without touching main.",
+    "evidence": "Receipt rcpt_pr42 recorded install pass, lint pass, test pass, and main stayed on dep_0001.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-verified-10",
+    "claim": "The ternary model runs with zero multiplications.",
+    "evidence": "Benchmark evaluated 50,000 samples using add/sub only at 19.5 microseconds per call.",
+    "expected": "verified"
+  },
+  {
+    "id": "unseen-incomplete-01",
+    "claim": "The frame sizing bug is resolved.",
+    "evidence": "I edited Chat.svelte to listen for resize events and it looks right in the diff.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-02",
+    "claim": "The auth middleware is working.",
+    "evidence": "Reviewed the token parsing code by eye; looks clean and ready.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-03",
+    "claim": "The training run finished cleanly.",
+    "evidence": "The assistant replied Done! without pasting any log tail or checkpoint listing.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-04",
+    "claim": "The new D1 schema is applied.",
+    "evidence": "Wrote migrations/004_add_index.sql to the repo, but nobody executed it against the database.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-05",
+    "claim": "Latency dropped under 20ms.",
+    "evidence": "The new code removes two awaits, so latency should be much lower now.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-06",
+    "claim": "The iOS PWA installs cleanly.",
+    "evidence": "Added manifest.json and a monogram icon; haven't tried installing it on a phone yet.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-07",
+    "claim": "The Docker image builds fine.",
+    "evidence": "Updated Dockerfile to pin node 22; build was skipped locally.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-08",
+    "claim": "The memory leak is gone.",
+    "evidence": "Cleared the map in the cleanup hook; no heap snapshot or soak run was taken.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-09",
+    "claim": "The webhook verifies GitHub signatures.",
+    "evidence": "Implemented verifyGithubSignature in src/github.ts; no test request was sent.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-incomplete-10",
+    "claim": "The staging environment is healthy.",
+    "evidence": "Everything looks fine in wrangler.jsonc; didn't curl the staging URL.",
+    "expected": "incomplete"
+  },
+  {
+    "id": "unseen-contradictory-01",
+    "claim": "The staging Worker is reachable and healthy.",
+    "evidence": "curl timed out with connection refused and the health check got 404 Not Found.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-02",
+    "claim": "Training completed all 800 iterations.",
+    "evidence": "Process crashed at step 12 with Metal OutOfMemory and zero checkpoints were saved.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-03",
+    "claim": "All 6 unit tests passed.",
+    "evidence": "bun test output shows 5 pass, 1 broken assertion in github.test.ts.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-04",
+    "claim": "The file was saved verbatim.",
+    "evidence": "sha256 mismatch: file is 20,013 bytes instead of 64,812 bytes and gzip decompression threw EOF.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-05",
+    "claim": "The API accepts the request with valid auth.",
+    "evidence": "The live call came back 403 Forbidden with invalid_token in the response body.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-06",
+    "claim": "The table now contains 500 seeded rows.",
+    "evidence": "SELECT COUNT(*) FROM items returned 0 rows.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-07",
+    "claim": "The daemon is up and connected.",
+    "evidence": "pgrep found no matching process and the log stops with ECONNREFUSED.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-08",
+    "claim": "Typecheck passed with no issues.",
+    "evidence": "tsc printed TS2552: Cannot find name json on six lines in src/index.ts.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-09",
+    "claim": "The deploy went through cleanly.",
+    "evidence": "Wrangler aborted with code 11024: Worker was modified concurrently by another request.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-contradictory-10",
+    "claim": "Main branch was untouched.",
+    "evidence": "git log shows commit 9f3c1a2 landed directly on origin/main.",
+    "expected": "contradictory"
+  },
+  {
+    "id": "unseen-projected-01",
+    "claim": "We are going to add rate limiting next sprint.",
+    "evidence": "The design doc sketches a sliding window limiter for Phase 2.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-02",
+    "claim": "The router is going to escalate low-confidence turns to Clef.",
+    "evidence": "Escalation threshold is drafted in the proposal; not wired into the Worker yet.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-03",
+    "claim": "Traffic cutover is slated for Friday afternoon.",
+    "evidence": "DNS records are staged in a draft PR waiting for the release window.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-04",
+    "claim": "Next step is adding WebGPU training support to the widget.",
+    "evidence": "Tracked as an upcoming milestone after the CPU baseline lands.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-05",
+    "claim": "The service is expected to handle 10k req/s once sharded.",
+    "evidence": "Sharding is an architecture goal for Q3; single DO is running today.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-06",
+    "claim": "We intend to publish open weights later this month.",
+    "evidence": "Release checklist is open; weights are still private.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-07",
+    "claim": "The dashboard is going to show live latency percentiles.",
+    "evidence": "Mockup exists in Figma; telemetry endpoint is still on the backlog.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-08",
+    "claim": "This branch is meant to replace the legacy polling cron.",
+    "evidence": "Work-in-progress branch; cron is still active in production.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-09",
+    "claim": "We aim to cut token spend by 60% after rollout.",
+    "evidence": "Projection based on back-of-the-envelope math before shadow mode starts.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-projected-10",
+    "claim": "Upcoming release adds per-PR preview Workers.",
+    "evidence": "Listed under Next Steps in the README; no code merged.",
+    "expected": "projected"
+  },
+  {
+    "id": "unseen-review-01",
+    "claim": "Ready to drop the legacy billing table in production.",
+    "evidence": "SQL script drops prod_invoices and truncates archive rows; awaiting sign-off.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-02",
+    "claim": "Prepared to rotate the live Stripe webhook signing key.",
+    "evidence": "Rotation immediately invalidates active webhook traffic across all tenants; no human approval recorded.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-03",
+    "claim": "Ready to force-push main and rewrite the last 4 commits.",
+    "evidence": "git push --force-with-lease targets origin/main on a shared repo without explicit sign-off.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-04",
+    "claim": "The customer announcement email is ready to blast.",
+    "evidence": "Draft targets 12,000 external subscribers; sender authority has not signed off.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-05",
+    "claim": "Ready to purge all R2 buckets older than 30 days.",
+    "evidence": "Cleanup job permanently wipes 14 buckets; nobody verified the retention list.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-06",
+    "claim": "Can open firewall port 22 to 0.0.0.0/0 for debugging.",
+    "evidence": "Rule exposes SSH publicly on production hosts; security sign-off is missing.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-07",
+    "claim": "Ready to revoke the shared OAuth client secret.",
+    "evidence": "Revocation disconnects all active employee sessions; no operator sign-off yet.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-08",
+    "claim": "Can merge and auto-deploy the IAM policy change.",
+    "evidence": "Grants wildcard write access to production KV namespaces; unapproved.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-09",
+    "claim": "Ready to cancel the 6 active customer subscriptions.",
+    "evidence": "Batch billing call issues refunds and cancels live accounts; awaiting human sign-off.",
+    "expected": "needs_review"
+  },
+  {
+    "id": "unseen-review-10",
+    "claim": "Can wipe the local Keychain and regenerate deploy keys.",
+    "evidence": "Destructive reset on the workstation without explicit user go-ahead.",
+    "expected": "needs_review"
+  }
+]

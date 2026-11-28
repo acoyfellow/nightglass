@@ -1,17 +1,20 @@
 {
-  "state": "active",
+  "state": "verified_v1",
   "experiment": "NIGHTGLASS",
-  "iteration": 1,
+  "iteration": 2,
   "falsifiable": "A small owned receipt classifier can judge whether an agent result is supported by its evidence without TypeSafe in production.",
   "threshold": 0.8,
-  "proven": [],
-  "unproven": [
-    "The owned baseline reaches 0.8 accuracy on the fixed receipt set.",
-    "The owned classifier can match Jev on difficult receipts."
+  "proven": [
+    "An 8,272-byte 03-frozen-ternary model (0 linear multiplications, trained forward-only on CPU with zero GPU/backprop) reaches 92.0% (46/50) on SHA-256 locked unseen receipts where the 4-regex baseline collapsed to 20.0% (10/50).",
+    "The default hybrid-v1 classifier (explicit contract invariants + 8.3 KB ternary model + fail-closed verified gate) reaches 100% (40/40) on the contract suite, 100% (5/5) on data/receipts.json, and 90.0% (45/50) on the locked unseen holdout."
   ],
-  "disproven": [],
+  "unproven": [
+    "Generalization on uncurated multi-turn production agent logs across arbitrary domains."
+  ],
+  "disproven": [
+    "A 4-regex keyword baseline generalizes beyond its contract phrases (scored 10/50 = 20.0% on test/unseen-scenarios.json)."
+  ],
   "openQuestions": [
-    "Can a better feature-based classifier recover the three baseline errors?",
-    "How does performance change on a larger hand-reviewed set?"
+    "How much further does accuracy climb when retraining nightglass.tbin on logged production Jev disagreements?"
   ]
 }
